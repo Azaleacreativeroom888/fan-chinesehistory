@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学習日記 | 中国史ノート</title>
+<meta name="description" content="中国史の読書・調べもののメモを日付順に記録しています。">
+<meta name="robots" content="noai, noimageai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --shu: #B7282E;
+    --shu-deep: #8C1F24;
+    --ink: #211D1A;
+    --paper: #F2E9D8;
+    --paper-deep: #E8DCC4;
+    --sky: #93B8C4;
+    --sky-pale: #E4EEF0;
+    --sky-deep: #5E8896;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 300;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(183,40,46,0.04), transparent 45%),
+      radial-gradient(circle at 85% 30%, rgba(147,184,196,0.10), transparent 40%);
+  }
+  ::selection{ background: var(--sky); color: var(--ink); }
+  a{ color: inherit; }
+  :focus-visible{ outline: 2px solid var(--shu); outline-offset: 3px; }
+  h1, h2, h3, .serif{ font-family: "Noto Serif SC", serif; font-weight: 700; letter-spacing: .04em; }
+
+  /* ---------- header ---------- */
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(242,233,216,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(33,29,26,0.1);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 28px; max-width: 1080px; margin:0 auto;
+  }
+  .brand{ display:flex; align-items:baseline; gap:10px; font-size: 1.15rem; font-weight:700; text-decoration:none; }
+  .brand .kanji{ color: var(--shu); font-size:1.3rem; }
+  nav.links{ display:flex; gap: 28px; list-style:none; margin:0; padding:0; }
+  nav.links a{
+    text-decoration:none; font-size:.92rem; letter-spacing:.06em;
+    padding-bottom:4px; border-bottom: 1px solid transparent;
+    transition: border-color .2s, color .2s;
+  }
+  nav.links a.current{ color: var(--shu-deep); border-color: var(--shu); }
+  nav.links a:hover{ border-color: var(--shu); color: var(--shu-deep); }
+  .nav-toggle{ display:none; }
+
+  @media (max-width: 640px){
+    nav.links{
+      position: fixed; inset: 60px 0 0 0; background: var(--paper);
+      flex-direction: column; align-items:flex-start; gap:0;
+      padding: 20px 28px; transform: translateX(100%);
+      transition: transform .25s ease; height: calc(100vh - 60px); overflow:auto;
+    }
+    nav.links.open{ transform: translateX(0); }
+    nav.links a{ padding: 14px 0; width:100%; border-bottom: 1px solid rgba(33,29,26,.08); }
+    .nav-toggle{ display:block; background:none; border:none; cursor:pointer; width: 30px; height: 22px; position:relative; }
+    .nav-toggle span, .nav-toggle::before, .nav-toggle::after{
+      content:""; position:absolute; left:0; right:0; height:2px; background: var(--ink);
+    }
+    .nav-toggle span{ top:10px; }
+    .nav-toggle::before{ top:2px; }
+    .nav-toggle::after{ bottom:2px; }
+  }
+
+  /* ---------- page head ---------- */
+  .page-head{
+    max-width: 1080px; margin: 0 auto; padding: 64px 28px 40px;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.8rem; letter-spacing:.25em; color: var(--shu-deep); margin-bottom: 18px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background: var(--shu-deep); }
+  .page-head h1{ font-size: clamp(2rem, 4vw, 2.8rem); margin: 0 0 14px; }
+  .page-head p{ color:#5c564d; max-width: 56ch; margin:0; font-size:.98rem; }
+
+  .brocade-rule{
+    height: 6px; max-width: 1080px; margin: 0 auto 8px; opacity:.9;
+    background: repeating-linear-gradient(45deg, var(--shu-deep) 0 5px, #9c3037 5px 10px);
+  }
+
+  /* ---------- diary list ---------- */
+  main{ max-width: 720px; margin: 0 auto; padding: 50px 28px 120px; }
+
+  .entry{
+    position: relative;
+    padding: 34px 0 34px 32px;
+    border-left: 1px solid rgba(94,136,150,.35);
+  }
+  .entry::before{
+    content:""; position:absolute; left:-5px; top: 40px;
+    width: 9px; height: 9px; border-radius:50%;
+    background: var(--sky-deep);
+  }
+  .entry:first-child::before{ background: var(--shu); width:11px; height:11px; left:-6px; top:38px; }
+  .entry:first-child{ padding-top: 6px; }
+  .entry:last-child{ border-left-color: transparent; }
+
+  time{
+    display:block; font-family:"Noto Serif SC", serif; font-size:.85rem;
+    letter-spacing:.1em; color: var(--sky-deep); margin-bottom: 12px;
+  }
+  .entry p{
+    margin: 0 0 .9em; color: #322d28; font-size: .98rem; max-width: 60ch;
+  }
+  .entry p:last-child{ margin-bottom: 0; }
+
+  .load-more{
+    display:block; margin: 30px auto 0; text-align:center;
+    font-family:"Noto Serif SC", serif; font-size:.88rem; letter-spacing:.1em;
+    color: var(--shu-deep); text-decoration:none; padding: 12px 0;
+  }
+  .load-more:hover{ color: var(--shu); }
+
+  /* ---------- footer ---------- */
+  footer{ padding: 50px 28px 40px; text-align:center; font-size:.78rem; color:#5c564d; }
+  footer .fnav{ display:flex; gap:22px; justify-content:center; margin-bottom: 18px; flex-wrap:wrap; }
+  footer a{ text-decoration:none; }
+  footer a:hover{ color: var(--shu-deep); }
+  footer .notice{ max-width: 640px; margin: 0 auto; line-height:1.7; opacity:.75; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand"><span class="kanji">史</span>中国史ノート</a>
+    <button class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false"><span></span></button>
+    <nav class="links" id="navLinks">
+      <a href="index.html">TOP</a>
+      <a href="blog.html" class="current">BLOG</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="about.html">ABOUT</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <span class="eyebrow">DIARY</span>
+  <h1>学習日記</h1>
+  <p>読んだ本や調べたことを、思いついたまま書きとめています。</p>
+</div>
+<div class="brocade-rule" aria-hidden="true"></div>
+
+<main>
+
+  <div class="entry">
+    <time>2026.08.09</time>
+    <p>宋代の文人画について調べていた。院体画との違いがずっと曖昧だったけれど、「形似」より「意」を重んじる姿勢だと理解すると急に腑に落ちた。蘇軾の画論も読み返したい。</p>
+  </div>
+
+  <div class="entry">
+    <time>2026.08.05</time>
+    <p>『史記』列伝を少しずつ読み進めている。今日は刺客列伝。荊軻の話は何度読んでも息が詰まる。司馬遷の筆致は、感情を煽らずに事実を積み重ねるだけで十分に重い。</p>
+  </div>
+
+  <div class="entry">
+    <time>2026.07.28</time>
+    <p>唐代の均田制と租庸調について、図にまとめながら整理した。制度としては合理的に見えるのに、なぜ崩壊していったのか。人口増加と土地不足の関係を次はもう少し詳しく追ってみる。</p>
+  </div>
+
+  <div class="entry">
+    <time>2026.07.19</time>
+    <p>景徳鎮の窯業史を読んでいた。元代の青花磁器がコバルト顔料の輸入ルートとともに発展していく流れが面白い。技術と交易路がこれほど直結しているとは思わなかった。</p>
+  </div>
+
+  <div class="entry">
+    <time>2026.07.11</time>
+    <p>三国時代のまとめノートを作り直した。魏呉蜀それぞれの人材登用の仕組みを比べると、後の九品官人法につながる流れが見えてくる。制度史として読むと三国志が違う顔を見せる。</p>
+  </div>
+
+  <a href="#" class="load-more">過去の記事を見る →</a>
+
+</main>
+
+<footer>
+  <div class="fnav">
+    <a href="index.html">TOP</a>
+    <a href="blog.html">BLOG</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="about.html">ABOUT</a>
+  </div>
+  <p class="notice">
+    本サイトの文章・画像はAIの学習データとしての利用を禁じます。<br>
+    All text and images on this site may not be used for AI training purposes.
+  </p>
+  <p style="margin-top:14px;">© 中国史ノート</p>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+</script>
+
+</body>
+</html>
