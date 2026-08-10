@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国史ノート | 朱と天青</title>
+<meta name="description" content="夏から清まで、中国四千年の歴史をたどる個人学習サイト。">
+<meta name="robots" content="noai, noimageai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --shu: #B7282E;        /* 朱 - vermillion seal red */
+    --shu-deep: #8C1F24;   /* 深緋 - pressed seal shadow */
+    --ink: #211D1A;        /* 墨 - ink black */
+    --paper: #F2E9D8;      /* 宣紙 - aged paper */
+    --paper-deep: #E8DCC4;
+    --sky: #93B8C4;        /* 天青 - Ru-ware sky-after-rain blue */
+    --sky-pale: #E4EEF0;
+    --sky-deep: #5E8896;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 300;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection{ background: var(--sky); color: var(--ink); }
+  a{ color: inherit; }
+  :focus-visible{
+    outline: 2px solid var(--shu);
+    outline-offset: 3px;
+  }
+
+  h1, h2, h3, .serif{
+    font-family: "Noto Serif SC", serif;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+
+  .wrap{ max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  /* texture: faint paper grain via layered gradients */
+  body{
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(183,40,46,0.04), transparent 45%),
+      radial-gradient(circle at 85% 30%, rgba(147,184,196,0.10), transparent 40%);
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(242,233,216,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(33,29,26,0.1);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 28px;
+    max-width: 1080px; margin:0 auto;
+  }
+  .brand{
+    display:flex; align-items:baseline; gap:10px;
+    font-size: 1.15rem; font-weight:700; text-decoration:none;
+  }
+  .brand .kanji{ color: var(--shu); font-size:1.3rem; }
+  nav.links{ display:flex; gap: 28px; list-style:none; margin:0; padding:0; }
+  nav.links a{
+    text-decoration:none; font-size:.92rem; letter-spacing:.06em;
+    padding-bottom:4px; border-bottom: 1px solid transparent;
+    transition: border-color .2s, color .2s;
+  }
+  nav.links a:hover{ border-color: var(--shu); color: var(--shu-deep); }
+  nav.links{ display:flex; }
+  .nav-toggle{ display:none; }
+
+  @media (max-width: 640px){
+    nav.links{
+      position: fixed; inset: 60px 0 0 0; background: var(--paper);
+      flex-direction: column; align-items:flex-start; gap:0;
+      padding: 20px 28px; transform: translateX(100%);
+      transition: transform .25s ease; height: calc(100vh - 60px); overflow:auto;
+    }
+    nav.links.open{ transform: translateX(0); }
+    nav.links a{ padding: 14px 0; width:100%; border-bottom: 1px solid rgba(33,29,26,.08); }
+    .nav-toggle{
+      display:block; background:none; border:none; cursor:pointer;
+      width: 30px; height: 22px; position:relative;
+    }
+    .nav-toggle span, .nav-toggle::before, .nav-toggle::after{
+      content:""; position:absolute; left:0; right:0; height:2px; background: var(--ink);
+    }
+    .nav-toggle span{ top:10px; }
+    .nav-toggle::before{ top:2px; }
+    .nav-toggle::after{ bottom:2px; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position: relative;
+    padding: 100px 28px 120px;
+    overflow: hidden;
+  }
+  .hero-inner{
+    max-width: 1080px; margin:0 auto;
+    display:grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.8rem; letter-spacing:.25em; color: var(--shu-deep);
+    margin-bottom: 22px;
+  }
+  .eyebrow::before{
+    content:""; width:22px; height:1px; background: var(--shu-deep);
+  }
+  .hero h1{
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    line-height: 1.3;
+    margin: 0 0 24px;
+  }
+  .hero h1 .accent{ color: var(--shu); }
+  .hero p.lead{
+    max-width: 46ch; font-size: 1.02rem; color: #4a453f; margin-bottom: 34px;
+  }
+  .cta-row{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    display:inline-block; padding: 13px 30px; border-radius: 2px;
+    font-family:"Noto Serif SC",serif; font-size:.95rem; letter-spacing:.08em;
+    text-decoration:none; transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary{
+    background: var(--shu); color: #fbf3e6; box-shadow: 3px 3px 0 var(--shu-deep);
+  }
+  .btn-primary:hover{ transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--shu-deep); }
+  .btn-ghost{
+    border: 1px solid var(--sky-deep); color: var(--sky-deep);
+  }
+  .btn-ghost:hover{ background: var(--sky-pale); }
+
+  /* seal stamp - signature element */
+  .seal{
+    position: relative;
+    width: 168px; height: 168px;
+    margin-left: auto;
+    background: var(--shu);
+    display:flex; align-items:center; justify-content:center;
+    transform: rotate(-5deg);
+    box-shadow: 0 14px 30px -10px rgba(140,31,36,.55);
+    border: 3px solid #fbf3e6;
+    outline: 1px solid var(--shu-deep);
+    outline-offset: -8px;
+  }
+  .seal span{
+    font-family:"Noto Serif SC", serif;
+    color:#fbf3e6; font-size: 3.4rem; font-weight:900;
+    writing-mode: vertical-rl;
+    letter-spacing: .15em;
+  }
+  .seal::after{
+    content:"";
+    position:absolute; inset: -14px;
+    border: 1px dashed rgba(183,40,46,.35);
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .seal{ animation: settle .9s cubic-bezier(.2,.8,.2,1) both; animation-delay:.15s; }
+  }
+  @keyframes settle{
+    from{ opacity:0; transform: rotate(-5deg) scale(1.4); }
+    to{ opacity:1; transform: rotate(-5deg) scale(1); }
+  }
+
+  @media (max-width: 800px){
+    .hero-inner{ grid-template-columns: 1fr; }
+    .seal{ margin: 0 auto; }
+  }
+
+  /* ---------- timeline ---------- */
+  .timeline-section{ padding: 40px 28px 100px; }
+  .section-head{ max-width: 640px; margin: 0 auto 56px; text-align:center; }
+  .section-head h2{ font-size: clamp(1.8rem,3.4vw,2.4rem); margin: 10px 0 14px; }
+  .section-head .sub{ color:#5c564d; font-size:.95rem; }
+
+  /* ---------- hanging scroll frame ---------- */
+  .scroll-frame{
+    max-width: 720px; margin: 0 auto;
+    filter: drop-shadow(0 24px 40px rgba(33,29,26,.28));
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .scroll-frame{
+      animation: unroll 1.15s cubic-bezier(.22,1,.36,1) both;
+      transform-origin: top center;
+    }
+  }
+  @keyframes unroll{
+    from{ clip-path: inset(0 0 100% 0); }
+    to{ clip-path: inset(0 0 0% 0); }
+  }
+  .scroll-rod{ display:flex; align-items:center; }
+  .scroll-rod .cap{
+    flex: 0 0 auto; width: 18px; height: 18px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #d7ac70, #6b4423 72%);
+  }
+  .scroll-rod .bar{
+    flex: 1; height: 11px; margin: 0 -1px;
+    background: linear-gradient(to bottom, #c99a5c, #7a5330 45%, #b98a4f);
+    border-radius: 1px;
+  }
+  .scroll-rod.bottom .cap{ width: 28px; height: 28px; }
+  .scroll-rod.bottom .bar{ height: 18px; }
+
+  .brocade{
+    height: 20px; position: relative;
+    background: repeating-linear-gradient(45deg, var(--shu-deep) 0 6px, #9c3037 6px 12px);
+  }
+  .brocade::after{
+    content:""; position:absolute; inset:0;
+    background: repeating-linear-gradient(-45deg, transparent 0 9px, rgba(201,154,92,.3) 9px 10px);
+  }
+
+  .scroll-paper{
+    background: var(--paper-deep);
+    padding: 48px 44px 18px;
+    box-shadow: inset 0 0 46px rgba(33,29,26,.07);
+  }
+  @media (max-width: 640px){
+    .scroll-paper{ padding: 40px 22px 14px; }
+  }
+
+  .timeline{
+    position: relative; max-width: 760px; margin: 0 auto;
+    padding-left: 40px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute; left: 9px; top:6px; bottom:6px; width: 2px;
+    background: linear-gradient(var(--sky-deep), var(--sky) 60%, var(--sky-pale));
+  }
+  .era{
+    position: relative; padding-bottom: 46px;
+  }
+  .era:last-child{ padding-bottom: 0; }
+  .era::before{
+    content:""; position:absolute; left: -40px; top: 4px;
+    width: 20px; height: 20px; border-radius:50%;
+    background: var(--paper); border: 3px solid var(--sky-deep);
+  }
+  .era.major::before{
+    background: var(--shu); border-color: var(--shu-deep);
+  }
+  .era-date{
+    font-size:.78rem; letter-spacing:.1em; color: var(--sky-deep); font-weight:500;
+    margin-bottom: 4px; display:block;
+  }
+  .era h3{
+    font-size: 1.3rem; margin: 0 0 8px; display:flex; align-items:baseline; gap:10px;
+  }
+  .era h3 .cn{ color: var(--shu); font-size:1.5rem; }
+  .era p{ margin:0; color:#4a453f; font-size:.94rem; max-width: 56ch; }
+
+  /* ---------- teaser cards ---------- */
+  .teasers{
+    background: var(--ink); color: var(--paper);
+    padding: 90px 28px;
+  }
+  .teasers .section-head h2{ color: var(--paper); }
+  .teasers .section-head .sub{ color: #b8b2a5; }
+  .card-grid{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 26px;
+    max-width: 1080px; margin: 0 auto;
+  }
+  @media (max-width: 800px){ .card-grid{ grid-template-columns: 1fr; } }
+  .card{
+    background: rgba(242,233,216,.05);
+    border: 1px solid rgba(147,184,196,.25);
+    padding: 32px 26px;
+    text-decoration:none; color: inherit;
+    display:block;
+    transition: border-color .2s, background .2s, transform .2s;
+  }
+  .card:hover{
+    border-color: var(--sky); background: rgba(147,184,196,.08);
+    transform: translateY(-4px);
+  }
+  .card .tag{
+    font-size:.72rem; letter-spacing:.2em; color: var(--sky);
+    display:block; margin-bottom: 16px;
+  }
+  .card h3{ font-size:1.25rem; margin: 0 0 10px; color:#fbf3e6; }
+  .card p{ margin:0; font-size:.88rem; color:#c9c3b6; }
+  .card .arrow{ margin-top:18px; display:inline-block; color: var(--shu); font-size:1.1rem; }
+
+  /* ---------- footer ---------- */
+  footer{
+    padding: 50px 28px 40px; text-align:center;
+    font-size:.78rem; color:#5c564d;
+  }
+  footer .fnav{
+    display:flex; gap:22px; justify-content:center; margin-bottom: 18px; flex-wrap:wrap;
+  }
+  footer a{ text-decoration:none; }
+  footer a:hover{ color: var(--shu-deep); }
+  footer .notice{
+    max-width: 640px; margin: 0 auto; line-height:1.7; opacity:.75;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand"><span class="kanji">史</span>中国史ノート</a>
+    <button class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false"><span></span></button>
+    <nav class="links" id="navLinks">
+      <a href="index.html">TOP</a>
+      <a href="blog.html">BLOG</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="about.html">ABOUT</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">CHINESE HISTORY NOTES</span>
+      <h1>夏から清まで、<br><span class="accent">四千年</span>を歩く。</h1>
+      <p class="lead">王朝の興亡、制度と思想の移り変わり、そして残された文物。中国史を自分のペースで読み解いていく個人学習サイトです。</p>
+      <div class="cta-row">
+        <a href="#timeline" class="btn btn-primary">王朝年表を見る</a>
+        <a href="about.html" class="btn btn-ghost">サイトについて</a>
+      </div>
+    </div>
+    <div class="seal" aria-hidden="true"><span>史記</span></div>
+  </div>
+</section>
+
+<section class="timeline-section" id="timeline">
+  <div class="section-head">
+    <span class="eyebrow" style="justify-content:center;">DYNASTIC TIMELINE</span>
+    <h2>王朝年表</h2>
+    <p class="sub">主要な王朝を時系列でたどります。朱印は統一王朝、水色の点は分裂・過渡期を示します。</p>
+  </div>
+
+  <div class="scroll-frame">
+    <div class="scroll-rod top" aria-hidden="true"><span class="cap"></span><span class="bar"></span><span class="cap"></span></div>
+    <div class="brocade" aria-hidden="true"></div>
+    <div class="scroll-paper">
+  <div class="timeline">
+    <div class="era major">
+      <span class="era-date">紀元前1600年頃 〜 紀元前1046年</span>
+      <h3><span class="cn">商</span>殷</h3>
+      <p>甲骨文字が使われた、中国最古の実在が確認される王朝。青銅器文化が花開く。</p>
+    </div>
+    <div class="era">
+      <span class="era-date">紀元前770年 〜 紀元前221年</span>
+      <h3><span class="cn">周</span>春秋戦国</h3>
+      <p>諸子百家が活躍した思想の黄金期。孔子、老子、孫子らが現れ、後の中国思想の基盤を作る。</p>
+    </div>
+    <div class="era major">
+      <span class="era-date">紀元前221年 〜 紀元前206年</span>
+      <h3><span class="cn">秦</span></h3>
+      <p>始皇帝が中国を初めて統一。文字・度量衡を統一し、万里の長城と兵馬俑を残す。</p>
+    </div>
+    <div class="era major">
+      <span class="era-date">紀元前206年 〜 220年</span>
+      <h3><span class="cn">漢</span></h3>
+      <p>シルクロードが開かれ、儒教が国教化。約400年続き、「漢民族」の名の由来となる。</p>
+    </div>
+    <div class="era">
+      <span class="era-date">220年 〜 589年</span>
+      <h3><span class="cn">魏晋</span>三国・南北朝</h3>
+      <p>三国志の時代を経て、南北に分裂。仏教が広まり、貴族文化が発展する。</p>
+    </div>
+    <div class="era major">
+      <span class="era-date">618年 〜 907年</span>
+      <h3><span class="cn">唐</span></h3>
+      <p>国際色豊かな世界帝国。長安は当時最大級の都市となり、詩と文化が最盛期を迎える。</p>
+    </div>
+    <div class="era major">
+      <span class="era-date">960年 〜 1279年</span>
+      <h3><span class="cn">宋</span></h3>
+      <p>火薬・羅針盤・活版印刷が実用化。文人文化と磁器芸術が頂点に達する。</p>
+    </div>
+    <div class="era major">
+      <span class="era-date">1271年 〜 1368年</span>
+      <h3><span class="cn">元</span></h3>
+      <p>モンゴル帝国の一部として中国を支配。ユーラシアを結ぶ交易網が最大化する。</p>
+    </div>
+    <div class="era major">
+      <span class="era-date">1368年 〜 1644年</span>
+      <h3><span class="cn">明</span></h3>
+      <p>紫禁城の造営、鄭和の大航海。漢民族による統治が復活する。</p>
+    </div>
+    <div class="era major">
+      <span class="era-date">1644年 〜 1912年</span>
+      <h3><span class="cn">清</span></h3>
+      <p>満洲族による最後の統一王朝。最大版図を築くも、近代化の波の中で幕を閉じる。</p>
+    </div>
+  </div>
+    </div>
+    <div class="brocade" aria-hidden="true"></div>
+    <div class="scroll-rod bottom" aria-hidden="true"><span class="cap"></span><span class="bar"></span><span class="cap"></span></div>
+  </div>
+</section>
+
+<section class="teasers">
+  <div class="section-head">
+    <span class="eyebrow" style="justify-content:center;">EXPLORE</span>
+    <h2>コンテンツ</h2>
+    <p class="sub">学習の記録と資料をこちらから。</p>
+  </div>
+  <div class="card-grid">
+    <a href="blog.html" class="card">
+      <span class="tag">DIARY</span>
+      <h3>学習日記</h3>
+      <p>日々の読書・調べもののメモを日付順に記録しています。</p>
+      <span class="arrow">→</span>
+    </a>
+    <a href="gallery.html" class="card">
+      <span class="tag">GALLERY</span>
+      <h3>資料ギャラリー</h3>
+      <p>文物・地図・書のスケッチなど、集めたビジュアル資料。</p>
+      <span class="arrow">→</span>
+    </a>
+    <a href="about.html" class="card">
+      <span class="tag">ABOUT</span>
+      <h3>このサイトについて</h3>
+      <p>サイトの目的と、運営者について。</p>
+      <span class="arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="fnav">
+    <a href="index.html">TOP</a>
+    <a href="blog.html">BLOG</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="about.html">ABOUT</a>
+  </div>
+  <p class="notice">
+    本サイトの文章・画像はAIの学習データとしての利用を禁じます。<br>
+    All text and images on this site may not be used for AI training purposes.
+  </p>
+  <p style="margin-top:14px;">© 中国史ノート</p>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+</script>
+
+</body>
+</html>
