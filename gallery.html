@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>資料ギャラリー | 中国史ノート</title>
+<meta name="description" content="青銅器・陶磁器・書画・地図など、中国史学習で集めたビジュアル資料。">
+<meta name="robots" content="noai, noimageai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --shu: #B7282E;
+    --shu-deep: #8C1F24;
+    --ink: #211D1A;
+    --paper: #F2E9D8;
+    --paper-deep: #E8DCC4;
+    --sky: #93B8C4;
+    --sky-pale: #E4EEF0;
+    --sky-deep: #5E8896;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 300;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(183,40,46,0.04), transparent 45%),
+      radial-gradient(circle at 85% 30%, rgba(147,184,196,0.10), transparent 40%);
+  }
+  ::selection{ background: var(--sky); color: var(--ink); }
+  a{ color: inherit; }
+  :focus-visible{ outline: 2px solid var(--shu); outline-offset: 3px; }
+  h1, h2, h3, .serif{ font-family: "Noto Serif SC", serif; font-weight: 700; letter-spacing: .04em; }
+
+  /* ---------- header ---------- */
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(242,233,216,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(33,29,26,0.1);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 28px; max-width: 1080px; margin:0 auto;
+  }
+  .brand{ display:flex; align-items:baseline; gap:10px; font-size: 1.15rem; font-weight:700; text-decoration:none; }
+  .brand .kanji{ color: var(--shu); font-size:1.3rem; }
+  nav.links{ display:flex; gap: 28px; list-style:none; margin:0; padding:0; }
+  nav.links a{
+    text-decoration:none; font-size:.92rem; letter-spacing:.06em;
+    padding-bottom:4px; border-bottom: 1px solid transparent;
+    transition: border-color .2s, color .2s;
+  }
+  nav.links a.current{ color: var(--shu-deep); border-color: var(--shu); }
+  nav.links a:hover{ border-color: var(--shu); color: var(--shu-deep); }
+  .nav-toggle{ display:none; }
+
+  @media (max-width: 640px){
+    nav.links{
+      position: fixed; inset: 60px 0 0 0; background: var(--paper);
+      flex-direction: column; align-items:flex-start; gap:0;
+      padding: 20px 28px; transform: translateX(100%);
+      transition: transform .25s ease; height: calc(100vh - 60px); overflow:auto;
+    }
+    nav.links.open{ transform: translateX(0); }
+    nav.links a{ padding: 14px 0; width:100%; border-bottom: 1px solid rgba(33,29,26,.08); }
+    .nav-toggle{ display:block; background:none; border:none; cursor:pointer; width: 30px; height: 22px; position:relative; }
+    .nav-toggle span, .nav-toggle::before, .nav-toggle::after{
+      content:""; position:absolute; left:0; right:0; height:2px; background: var(--ink);
+    }
+    .nav-toggle span{ top:10px; }
+    .nav-toggle::before{ top:2px; }
+    .nav-toggle::after{ bottom:2px; }
+  }
+
+  /* ---------- page head ---------- */
+  .page-head{ max-width: 1080px; margin: 0 auto; padding: 64px 28px 40px; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.8rem; letter-spacing:.25em; color: var(--shu-deep); margin-bottom: 18px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background: var(--shu-deep); }
+  .page-head h1{ font-size: clamp(2rem, 4vw, 2.8rem); margin: 0 0 14px; }
+  .page-head p{ color:#5c564d; max-width: 56ch; margin:0; font-size:.98rem; }
+
+  /* ---------- filter ---------- */
+  .filters{
+    max-width: 1080px; margin: 0 auto; padding: 0 28px 40px;
+    display:flex; gap:10px; flex-wrap:wrap;
+  }
+  .filter-btn{
+    font-family:"Noto Serif SC", serif; font-size:.82rem; letter-spacing:.06em;
+    padding: 8px 18px; border: 1px solid rgba(94,136,150,.4);
+    background: transparent; color: var(--ink); cursor:pointer;
+    border-radius: 2px; transition: all .18s ease;
+  }
+  .filter-btn:hover{ border-color: var(--sky-deep); background: var(--sky-pale); }
+  .filter-btn.active{ background: var(--shu); border-color: var(--shu); color:#fbf3e6; }
+
+  /* ---------- gallery grid ---------- */
+  .gallery{
+    max-width: 1080px; margin: 0 auto; padding: 0 28px 120px;
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  @media (max-width: 860px){ .gallery{ grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 560px){ .gallery{ grid-template-columns: 1fr; } }
+
+  figure{
+    margin:0; break-inside: avoid; cursor: default;
+  }
+  .frame{
+    position: relative; aspect-ratio: 4/5; overflow:hidden;
+    border: 1px solid rgba(33,29,26,.12);
+    display:flex; align-items:center; justify-content:center;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  figure:hover .frame{ transform: translateY(-4px); box-shadow: 0 16px 28px -14px rgba(33,29,26,.35); }
+  .frame .glyph{
+    font-family:"Noto Serif SC", serif; font-weight:900; opacity:.9;
+    color: rgba(251,243,230,.92); font-size: 2.6rem; text-align:center; letter-spacing:.1em;
+  }
+  .frame .tag-corner{
+    position:absolute; top:10px; left:10px;
+    font-size:.65rem; letter-spacing:.15em; color: rgba(251,243,230,.85);
+  }
+
+  /* category placeholder textures — swap for real <img> when available */
+  .tex-bronze{ background:
+      repeating-linear-gradient(135deg, rgba(0,0,0,.08) 0 2px, transparent 2px 14px),
+      linear-gradient(160deg, #5c6b4f, #38432f 70%); }
+  .tex-porcelain{ background:
+      radial-gradient(circle at 30% 25%, rgba(255,255,255,.5), transparent 55%),
+      linear-gradient(160deg, var(--sky-deep), #2f5560 75%); }
+  .tex-scroll{ background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0 1px, transparent 1px 6px),
+      linear-gradient(160deg, var(--paper-deep), #b7a077 85%); }
+  .tex-map{ background:
+      repeating-linear-gradient(45deg, rgba(140,31,36,.12) 0 1px, transparent 1px 10px),
+      linear-gradient(160deg, #cbb98a, #9c8557 80%); }
+  .tex-coin{ background:
+      radial-gradient(circle, rgba(255,255,255,.15) 0 40%, transparent 42%),
+      conic-gradient(from 90deg, #b98a4f, #7a5330, #b98a4f); }
+  .tex-arch{ background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,.1) 0 3px, transparent 3px 26px),
+      linear-gradient(160deg, var(--shu), var(--shu-deep) 85%); }
+
+  figcaption{ padding: 14px 2px 0; }
+  figcaption .era{ font-size:.72rem; letter-spacing:.12em; color: var(--sky-deep); display:block; margin-bottom:4px; }
+  figcaption .name{ font-family:"Noto Serif SC", serif; font-size:1rem; font-weight:700; margin: 0 0 4px; }
+  figcaption .note{ font-size:.85rem; color:#5c564d; margin:0; }
+
+  .gallery-note{
+    max-width: 720px; margin: 0 auto 60px; padding: 0 28px;
+    font-size:.85rem; color:#5c564d; text-align:center;
+  }
+
+  /* ---------- footer ---------- */
+  footer{ padding: 50px 28px 40px; text-align:center; font-size:.78rem; color:#5c564d; }
+  footer .fnav{ display:flex; gap:22px; justify-content:center; margin-bottom: 18px; flex-wrap:wrap; }
+  footer a{ text-decoration:none; }
+  footer a:hover{ color: var(--shu-deep); }
+  footer .notice{ max-width: 640px; margin: 0 auto; line-height:1.7; opacity:.75; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand"><span class="kanji">史</span>中国史ノート</a>
+    <button class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false"><span></span></button>
+    <nav class="links" id="navLinks">
+      <a href="index.html">TOP</a>
+      <a href="blog.html">BLOG</a>
+      <a href="gallery.html" class="current">GALLERY</a>
+      <a href="about.html">ABOUT</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <span class="eyebrow">GALLERY</span>
+  <h1>資料ギャラリー</h1>
+  <p>青銅器・陶磁器・書画・地図など、学習の過程で集めた資料をまとめています。画像は準備中のものも含みます。</p>
+</div>
+
+<div class="filters" role="group" aria-label="カテゴリで絞り込み">
+  <button class="filter-btn active" data-filter="all">すべて</button>
+  <button class="filter-btn" data-filter="bronze">青銅器</button>
+  <button class="filter-btn" data-filter="porcelain">陶磁器</button>
+  <button class="filter-btn" data-filter="scroll">書画</button>
+  <button class="filter-btn" data-filter="map">地図</button>
+  <button class="filter-btn" data-filter="coin">貨幣</button>
+  <button class="filter-btn" data-filter="arch">建築</button>
+</div>
+
+<!-- 画像を用意できたら .frame の中身を <img src="..." alt="..."> に差し替えてください -->
+<div class="gallery" id="galleryGrid">
+
+  <figure data-cat="bronze">
+    <div class="frame tex-bronze"><span class="tag-corner">商・周</span><span class="glyph">鼎</span></div>
+    <figcaption>
+      <span class="era">商代 前13〜前11世紀頃</span>
+      <p class="name">饕餮文鼎</p>
+      <p class="note">祭祀用の青銅器。饕餮文の意味について調べたメモ。</p>
+    </figcaption>
+  </figure>
+
+  <figure data-cat="porcelain">
+    <div class="frame tex-porcelain"><span class="tag-corner">宋</span><span class="glyph">汝窯</span></div>
+    <figcaption>
+      <span class="era">北宋 11〜12世紀</span>
+      <p class="name">汝窯 天青釉</p>
+      <p class="note">「雨過天青」と呼ばれた釉色。現存数が少なく資料も貴重。</p>
+    </figcaption>
+  </figure>
+
+  <figure data-cat="scroll">
+    <div class="frame tex-scroll"><span class="tag-corner">唐</span><span class="glyph">草書</span></div>
+    <figcaption>
+      <span class="era">唐代 8世紀</span>
+      <p class="name">草書 詩巻（模写）</p>
+      <p class="note">臨書の練習で残した一枚。筆致を真似るとリズムがよく分かる。</p>
+    </figcaption>
+  </figure>
+
+  <figure data-cat="map">
+    <div class="frame tex-map"><span class="tag-corner">漢</span><span class="glyph">輿図</span></div>
+    <figcaption>
+      <span class="era">前漢 前2世紀頃</span>
+      <p class="name">シルクロード交易路図</p>
+      <p class="note">長安から西域へ続く経路を自分でトレースした地図。</p>
+    </figcaption>
+  </figure>
+
+  <figure data-cat="coin">
+    <div class="frame tex-coin"><span class="tag-corner">秦</span><span class="glyph">半兩</span></div>
+    <figcaption>
+      <span class="era">秦代 前3世紀</span>
+      <p class="name">半両銭</p>
+      <p class="note">「円形方孔」の貨幣形式。以後二千年続く基本形の始まり。</p>
+    </figcaption>
+  </figure>
+
+  <figure data-cat="arch">
+    <div class="frame tex-arch"><span class="tag-corner">明・清</span><span class="glyph">紫禁城</span></div>
+    <figcaption>
+      <span class="era">明代 15世紀〜</span>
+      <p class="name">紫禁城 平面図メモ</p>
+      <p class="note">中軸線に沿った左右対称の配置を、間取り図で確認した記録。</p>
+    </figcaption>
+  </figure>
+
+  <figure data-cat="bronze">
+    <div class="frame tex-bronze"><span class="tag-corner">周</span><span class="glyph">鐘</span></div>
+    <figcaption>
+      <span class="era">西周 前9世紀頃</span>
+      <p class="name">編鐘</p>
+      <p class="note">音律を持つ楽器としての青銅器。曾侯乙墓の出土例が有名。</p>
+    </figcaption>
+  </figure>
+
+  <figure data-cat="porcelain">
+    <div class="frame tex-porcelain"><span class="tag-corner">元</span><span class="glyph">青花</span></div>
+    <figcaption>
+      <span class="era">元代 14世紀</span>
+      <p class="name">青花瓷</p>
+      <p class="note">コバルト顔料の輸入路とともに発展した染付技法のメモ。</p>
+    </figcaption>
+  </figure>
+
+  <figure data-cat="scroll">
+    <div class="frame tex-scroll"><span class="tag-corner">宋</span><span class="glyph">山水</span></div>
+    <figcaption>
+      <span class="era">北宋 11世紀</span>
+      <p class="name">山水画 構図研究</p>
+      <p class="note">「三遠法」の視点の使い方について自分なりに図解したもの。</p>
+    </figcaption>
+  </figure>
+
+</div>
+
+<p class="gallery-note">資料はすべて学習・記録目的でまとめたものです。出典が明確なものは今後キャプションに追記していきます。</p>
+
+<footer>
+  <div class="fnav">
+    <a href="index.html">TOP</a>
+    <a href="blog.html">BLOG</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="about.html">ABOUT</a>
+  </div>
+  <p class="notice">
+    本サイトの文章・画像はAIの学習データとしての利用を禁じます。<br>
+    All text and images on this site may not be used for AI training purposes.
+  </p>
+  <p style="margin-top:14px;">© 中国史ノート</p>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('#galleryGrid figure');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.filter;
+      items.forEach(item => {
+        item.style.display = (cat === 'all' || item.dataset.cat === cat) ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
