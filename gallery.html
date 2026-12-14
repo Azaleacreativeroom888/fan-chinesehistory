@@ -157,6 +157,46 @@
   figcaption .name{ font-family:"Noto Serif SC", serif; font-size:1rem; font-weight:700; margin: 0 0 4px; }
   figcaption .note{ font-size:.85rem; color:#5c564d; margin:0; }
 
+  /* ---------- link box to report ---------- */
+  .linkbox-wrap{ max-width: 1080px; margin: 0 auto; padding: 0 28px 70px; }
+  .linkbox{
+    position: relative; display:flex; align-items:center; gap: 28px;
+    padding: 38px 36px 34px; text-decoration:none;
+    background: var(--paper-deep);
+    border: 1px solid rgba(33,29,26,.12);
+    box-shadow: inset 0 0 40px rgba(33,29,26,.05);
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+  }
+  .linkbox::before{
+    content:""; position:absolute; left:0; right:0; top:0; height:10px;
+    background: repeating-linear-gradient(45deg, var(--shu-deep) 0 5px, #9c3037 5px 10px);
+  }
+  .linkbox:hover{
+    transform: translateY(-4px); border-color: var(--sky-deep);
+    box-shadow: 0 16px 28px -14px rgba(33,29,26,.35), inset 0 0 40px rgba(33,29,26,.05);
+  }
+  .linkbox-seal{
+    flex: 0 0 84px; height: 84px;
+    background: var(--shu); border: 3px solid #fbf3e6;
+    outline: 1px solid var(--shu-deep); outline-offset: -6px;
+    display:flex; align-items:center; justify-content:center;
+    transform: rotate(-4deg);
+    box-shadow: 0 10px 20px -8px rgba(140,31,36,.55);
+  }
+  .linkbox-seal span{
+    font-family:"Noto Serif SC", serif; font-weight:900; color:#fbf3e6;
+    font-size: 1.7rem; writing-mode: vertical-rl; letter-spacing:.1em;
+  }
+  .linkbox-text{ flex:1; min-width:0; }
+  .linkbox-tag{ font-size:.72rem; letter-spacing:.22em; color: var(--sky-deep); display:block; margin-bottom: 4px; }
+  .linkbox-title{ font-family:"Noto Serif SC", serif; font-weight:700; font-size: 1.35rem; margin: 0 0 6px; }
+  .linkbox-desc{ margin:0; font-size:.88rem; color:#4a453f; }
+  .linkbox-arrow{ color: var(--shu); font-size: 1.8rem; transition: transform .2s; }
+  .linkbox:hover .linkbox-arrow{ transform: translateX(5px); }
+  @media (max-width: 560px){
+    .linkbox{ flex-direction: column; text-align:center; padding: 38px 22px 28px; gap: 18px; }
+  }
+
   .gallery-note{
     max-width: 720px; margin: 0 auto 60px; padding: 0 28px;
     font-size:.85rem; color:#5c564d; text-align:center;
@@ -285,6 +325,18 @@
     </figcaption>
   </figure>
 
+</div>
+
+<div class="linkbox-wrap">
+  <a class="linkbox" href="report1.html">
+    <div class="linkbox-seal" aria-hidden="true"><span>人物</span></div>
+    <div class="linkbox-text">
+      <span class="linkbox-tag">REPORT 01</span>
+      <h2 class="linkbox-title">中国史に関する人物</h2>
+      <p class="linkbox-desc">始皇帝から西太后まで、中国史を動かした人物たちをまとめた特集ページです。</p>
+    </div>
+    <span class="linkbox-arrow" aria-hidden="true">→</span>
+  </a>
 </div>
 
 <p class="gallery-note">資料はすべて学習・記録目的でまとめたものです。出典が明確なものは今後キャプションに追記していきます。</p>
