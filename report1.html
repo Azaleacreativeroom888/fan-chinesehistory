@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国史に関する人物 | 中国史ノート</title>
+<meta name="description" content="孔子から西太后まで、中国史を動かした人物を時代順にまとめた特集ページ。">
+<meta name="robots" content="noai, noimageai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --shu: #B7282E;
+    --shu-deep: #8C1F24;
+    --ink: #211D1A;
+    --paper: #F2E9D8;
+    --paper-deep: #E8DCC4;
+    --sky: #93B8C4;
+    --sky-pale: #E4EEF0;
+    --sky-deep: #5E8896;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 300;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(183,40,46,0.04), transparent 45%),
+      radial-gradient(circle at 85% 30%, rgba(147,184,196,0.10), transparent 40%);
+  }
+  ::selection{ background: var(--sky); color: var(--ink); }
+  a{ color: inherit; }
+  :focus-visible{ outline: 2px solid var(--shu); outline-offset: 3px; }
+  h1, h2, h3, .serif{ font-family: "Noto Serif SC", serif; font-weight: 700; letter-spacing: .04em; }
+
+  /* ---------- header ---------- */
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(242,233,216,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(33,29,26,0.1);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 28px; max-width: 1080px; margin:0 auto;
+  }
+  .brand{ display:flex; align-items:baseline; gap:10px; font-size: 1.15rem; font-weight:700; text-decoration:none; }
+  .brand .kanji{ color: var(--shu); font-size:1.3rem; }
+  nav.links{ display:flex; gap: 28px; list-style:none; margin:0; padding:0; }
+  nav.links a{
+    text-decoration:none; font-size:.92rem; letter-spacing:.06em;
+    padding-bottom:4px; border-bottom: 1px solid transparent;
+    transition: border-color .2s, color .2s;
+  }
+  nav.links a.current{ color: var(--shu-deep); border-color: var(--shu); }
+  nav.links a:hover{ border-color: var(--shu); color: var(--shu-deep); }
+  .nav-toggle{ display:none; }
+
+  @media (max-width: 640px){
+    nav.links{
+      position: fixed; inset: 60px 0 0 0; background: var(--paper);
+      flex-direction: column; align-items:flex-start; gap:0;
+      padding: 20px 28px; transform: translateX(100%);
+      transition: transform .25s ease; height: calc(100vh - 60px); overflow:auto;
+    }
+    nav.links.open{ transform: translateX(0); }
+    nav.links a{ padding: 14px 0; width:100%; border-bottom: 1px solid rgba(33,29,26,.08); }
+    .nav-toggle{ display:block; background:none; border:none; cursor:pointer; width: 30px; height: 22px; position:relative; }
+    .nav-toggle span, .nav-toggle::before, .nav-toggle::after{
+      content:""; position:absolute; left:0; right:0; height:2px; background: var(--ink);
+    }
+    .nav-toggle span{ top:10px; }
+    .nav-toggle::before{ top:2px; }
+    .nav-toggle::after{ bottom:2px; }
+  }
+
+  /* ---------- page head ---------- */
+  .page-head{ max-width: 1080px; margin: 0 auto; padding: 64px 28px 32px; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.8rem; letter-spacing:.25em; color: var(--shu-deep); margin-bottom: 18px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background: var(--shu-deep); }
+  .page-head h1{ font-size: clamp(2rem, 4vw, 2.8rem); margin: 0 0 14px; }
+  .page-head p{ color:#5c564d; max-width: 56ch; margin:0; font-size:.98rem; }
+
+  .brocade-rule{
+    height: 6px; max-width: 1080px; margin: 0 auto;
+    background: repeating-linear-gradient(45deg, var(--shu-deep) 0 5px, #9c3037 5px 10px);
+  }
+
+  /* era chips */
+  .era-nav{
+    max-width: 1080px; margin: 0 auto; padding: 28px 28px 0;
+    display:flex; gap:10px; flex-wrap:wrap;
+  }
+  .era-nav a{
+    font-family:"Noto Serif SC", serif; font-size:.82rem; letter-spacing:.06em;
+    text-decoration:none; padding: 7px 16px;
+    border: 1px solid rgba(94,136,150,.45); border-radius: 2px;
+    transition: background .18s, border-color .18s, color .18s;
+  }
+  .era-nav a:hover{ background: var(--sky-pale); border-color: var(--sky-deep); color: var(--shu-deep); }
+
+  /* ---------- people ---------- */
+  main{ max-width: 1080px; margin: 0 auto; padding: 30px 28px 100px; }
+
+  .era-block{ margin-top: 56px; }
+  .era-title{
+    display:flex; align-items:baseline; gap: 16px; margin: 0 0 6px;
+  }
+  .era-title h2{ font-size: 1.6rem; margin:0; color: var(--shu); }
+  .era-title .span{ font-size:.82rem; letter-spacing:.1em; color: var(--sky-deep); font-weight:500; }
+  .era-line{
+    height:1px; margin: 10px 0 26px;
+    background: linear-gradient(90deg, rgba(94,136,150,.55), transparent);
+  }
+
+  .people{
+    display:grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+  }
+  @media (max-width: 760px){ .people{ grid-template-columns: 1fr; } }
+
+  .person{
+    position:relative; padding: 24px 26px 24px 30px;
+    background: rgba(255,255,255,.35);
+    border: 1px solid rgba(94,136,150,.3);
+    transition: transform .2s, box-shadow .2s, background .2s, border-color .2s;
+  }
+  .person::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background: var(--shu);
+  }
+  .person:hover{
+    transform: translateY(-3px); background: var(--sky-pale); border-color: var(--sky-deep);
+    box-shadow: 0 12px 22px -14px rgba(33,29,26,.4);
+  }
+  .person h3{ font-size: 1.35rem; margin: 0 0 2px; }
+  .person .years{
+    display:block; font-size:.8rem; letter-spacing:.08em; font-weight:500;
+    color: var(--sky-deep); margin-bottom: 12px;
+  }
+  .person p{ margin:0; font-size:.92rem; color:#322d28; }
+
+  .back-link{
+    display:inline-block; margin-top: 60px; text-decoration:none;
+    font-family:"Noto Serif SC", serif; font-size:.88rem; letter-spacing:.08em;
+    color: var(--sky-deep); padding: 9px 18px; border: 1px solid rgba(94,136,150,.45);
+    transition: background .2s, color .2s;
+  }
+  .back-link:hover{ background: var(--sky-pale); color: var(--shu-deep); }
+
+  /* ---------- footer ---------- */
+  footer{ padding: 50px 28px 40px; text-align:center; font-size:.78rem; color:#5c564d; }
+  footer .fnav{ display:flex; gap:22px; justify-content:center; margin-bottom: 18px; flex-wrap:wrap; }
+  footer a{ text-decoration:none; }
+  footer a:hover{ color: var(--shu-deep); }
+  footer .notice{ max-width: 640px; margin: 0 auto; line-height:1.7; opacity:.75; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand"><span class="kanji">史</span>中国史ノート</a>
+    <button class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false"><span></span></button>
+    <nav class="links" id="navLinks">
+      <a href="index.html">TOP</a>
+      <a href="blog.html">BLOG</a>
+      <a href="gallery.html" class="current">GALLERY</a>
+      <a href="about.html">ABOUT</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <span class="eyebrow">REPORT 01</span>
+  <h1>中国史に関する人物</h1>
+  <p>春秋時代から清末まで、中国史を動かした人物を時代順にまとめました。年は生誕〜没年で、「頃」は諸説あるものです。</p>
+</div>
+<div class="brocade-rule" aria-hidden="true"></div>
+
+<nav class="era-nav" aria-label="時代で移動">
+  <a href="#shunju">春秋戦国</a>
+  <a href="#qinhan">秦・漢</a>
+  <a href="#sanguo">三国</a>
+  <a href="#suitang">隋・唐</a>
+  <a href="#song">宋</a>
+  <a href="#yuan">元</a>
+  <a href="#ming">明</a>
+  <a href="#qing">清・近代</a>
+</nav>
+
+<main>
+
+  <section class="era-block" id="shunju">
+    <div class="era-title"><h2>春秋戦国</h2><span class="span">前770年 〜 前221年</span></div>
+    <div class="era-line"></div>
+    <div class="people">
+      <article class="person">
+        <h3>孔子</h3>
+        <span class="years">前551年 〜 前479年</span>
+        <p>魯の思想家。仁と礼を重んじる教えを説き、弟子たちとの問答は『論語』にまとめられた。儒教の祖として後世の中国社会に長く影響を与えた。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="era-block" id="qinhan">
+    <div class="era-title"><h2>秦・漢</h2><span class="span">前221年 〜 220年</span></div>
+    <div class="era-line"></div>
+    <div class="people">
+      <article class="person">
+        <h3>始皇帝</h3>
+        <span class="years">前259年 〜 前210年</span>
+        <p>秦王政。六国を滅ぼして中国を初めて統一し、皇帝の称号を使い始めた。郡県制の施行や文字・度量衡の統一を進めた。</p>
+      </article>
+      <article class="person">
+        <h3>項羽</h3>
+        <span class="years">前232年 〜 前202年</span>
+        <p>楚の名門出身の武将。秦打倒の戦いで圧倒的な武勇を示したが、のちに劉邦との楚漢戦争に敗れ、垓下で自害した。</p>
+      </article>
+      <article class="person">
+        <h3>劉邦（高祖）</h3>
+        <span class="years">前256年頃 〜 前195年</span>
+        <p>農民出身から身を起こし、項羽を破って漢を建国した初代皇帝。人材を使いこなす力に優れていたと伝えられる。</p>
+      </article>
+      <article class="person">
+        <h3>武帝</h3>
+        <span class="years">前156年 〜 前87年</span>
+        <p>前漢の第7代皇帝。匈奴への遠征や張騫の西域派遣を行い、版図を大きく広げた。儒学を官学として重んじた。</p>
+      </article>
+      <article class="person">
+        <h3>司馬遷</h3>
+        <span class="years">前145年頃 〜 前86年頃</span>
+        <p>前漢の歴史家。父の遺志を継いで『史記』を著した。黄帝から武帝までを紀伝体で記し、後の正史の手本となった。</p>
+      </article>
+      <article class="person">
+        <h3>光武帝</h3>
+        <span class="years">前6年 〜 57年</span>
+        <p>劉秀。王莽の新が倒れた後の混乱をおさめ、漢を再興した（後漢）。内政の安定に努め、穏やかな統治を行った。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="era-block" id="sanguo">
+    <div class="era-title"><h2>三国</h2><span class="span">220年 〜 280年</span></div>
+    <div class="era-line"></div>
+    <div class="people">
+      <article class="person">
+        <h3>曹操</h3>
+        <span class="years">155年 〜 220年</span>
+        <p>後漢末の群雄を破り、華北を平定した魏の基礎を築いた。軍事・政治の才に加え、詩人としても名高い。</p>
+      </article>
+      <article class="person">
+        <h3>劉備</h3>
+        <span class="years">161年 〜 223年</span>
+        <p>漢王室の末裔を名乗り、諸葛亮らの助けを得て蜀漢を建国した。関羽・張飛との義兄弟の物語で知られる。</p>
+      </article>
+      <article class="person">
+        <h3>諸葛亮</h3>
+        <span class="years">181年 〜 234年</span>
+        <p>劉備に仕えた蜀の丞相。天下三分の計を説き、劉備の死後も蜀を支えた。北伐の途中、五丈原の陣中で病没した。</p>
+      </article>
+      <article class="person">
+        <h3>孫権</h3>
+        <span class="years">182年 〜 252年</span>
+        <p>兄の孫策の後を継いで江東を治め、呉の初代皇帝となった。赤壁の戦いで曹操軍を退けたことで知られる。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="era-block" id="suitang">
+    <div class="era-title"><h2>隋・唐</h2><span class="span">581年 〜 907年</span></div>
+    <div class="era-line"></div>
+    <div class="people">
+      <article class="person">
+        <h3>太宗（李世民）</h3>
+        <span class="years">598年 〜 649年</span>
+        <p>唐の第2代皇帝。父の李淵を助けて唐を建国し、即位後は人材を広く登用して「貞観の治」と呼ばれる安定期をもたらした。</p>
+      </article>
+      <article class="person">
+        <h3>玄奘</h3>
+        <span class="years">602年 〜 664年</span>
+        <p>唐の僧。仏典を求めてインドへ旅し、多くの経典を持ち帰って漢訳に努めた。旅の記録『大唐西域記』は後に『西遊記』の題材にもなった。</p>
+      </article>
+      <article class="person">
+        <h3>武則天</h3>
+        <span class="years">624年 〜 705年</span>
+        <p>唐の高宗の皇后から、自ら皇帝となり国号を周に改めた中国史上唯一の正統な女帝。科挙出身者を積極的に登用した。</p>
+      </article>
+      <article class="person">
+        <h3>玄宗</h3>
+        <span class="years">685年 〜 762年</span>
+        <p>唐の第6代皇帝。前半は「開元の治」で唐を最盛期に導いたが、晩年は楊貴妃を寵愛し、安史の乱を招いた。</p>
+      </article>
+      <article class="person">
+        <h3>李白</h3>
+        <span class="years">701年 〜 762年</span>
+        <p>唐の詩人。自由奔放で豪快な作風から「詩仙」と呼ばれる。酒と月を愛し、各地を旅しながら多くの詩を残した。</p>
+      </article>
+      <article class="person">
+        <h3>杜甫</h3>
+        <span class="years">712年 〜 770年</span>
+        <p>唐の詩人。安史の乱による民衆の苦しみを詠んだ作品が多く、「詩聖」と呼ばれる。李白と並んで唐詩の双璧とされる。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="era-block" id="song">
+    <div class="era-title"><h2>宋</h2><span class="span">960年 〜 1279年</span></div>
+    <div class="era-line"></div>
+    <div class="people">
+      <article class="person">
+        <h3>趙匡胤（太祖）</h3>
+        <span class="years">927年 〜 976年</span>
+        <p>後周の武将から皇帝となり、宋を建国した。武人の力を抑えて文官を重んじる政治の方向を定め、五代十国の分裂を収束へ向かわせた。</p>
+      </article>
+      <article class="person">
+        <h3>蘇軾（蘇東坡）</h3>
+        <span class="years">1037年 〜 1101年</span>
+        <p>北宋の文人・政治家。詩・詞・文・書・画に優れ、唐宋八大家の一人に数えられる。政争で左遷されながらも多くの名作を残した。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="era-block" id="yuan">
+    <div class="era-title"><h2>元</h2><span class="span">1271年 〜 1368年</span></div>
+    <div class="era-line"></div>
+    <div class="people">
+      <article class="person">
+        <h3>チンギス・カン</h3>
+        <span class="years">1162年頃 〜 1227年</span>
+        <p>モンゴル諸部族を統一し、モンゴル帝国を築いた。西夏や金への遠征を進め、後の中国支配の礎ともなった。</p>
+      </article>
+      <article class="person">
+        <h3>フビライ・カン</h3>
+        <span class="years">1215年 〜 1294年</span>
+        <p>チンギス・カンの孫。大都（現在の北京）を都とし、国号を元と定めた。南宋を滅ぼして中国全土を支配した。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="era-block" id="ming">
+    <div class="era-title"><h2>明</h2><span class="span">1368年 〜 1644年</span></div>
+    <div class="era-line"></div>
+    <div class="people">
+      <article class="person">
+        <h3>朱元璋（洪武帝）</h3>
+        <span class="years">1328年 〜 1398年</span>
+        <p>貧しい農民の家に生まれ、紅巾の乱の中で頭角を現して明を建国した。元を北へ退け、強い皇帝権力の仕組みを整えた。</p>
+      </article>
+      <article class="person">
+        <h3>永楽帝</h3>
+        <span class="years">1360年 〜 1424年</span>
+        <p>明の第3代皇帝。甥の建文帝から帝位を奪い、都を北京に移して紫禁城の造営を始めた。鄭和の大航海も命じた。</p>
+      </article>
+      <article class="person">
+        <h3>鄭和</h3>
+        <span class="years">1371年頃 〜 1433年頃</span>
+        <p>明の武将・宦官。永楽帝の命で大艦隊を率い、東南アジアからインド洋、アフリカ東岸まで7回の航海を行った。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="era-block" id="qing">
+    <div class="era-title"><h2>清・近代</h2><span class="span">1644年 〜 1912年</span></div>
+    <div class="era-line"></div>
+    <div class="people">
+      <article class="person">
+        <h3>康熙帝</h3>
+        <span class="years">1654年 〜 1722年</span>
+        <p>清の第4代皇帝。在位は約60年にわたり、三藩の乱の鎮圧や台湾の平定を行って清の基盤を固めた。西洋の学問にも関心を持った。</p>
+      </article>
+      <article class="person">
+        <h3>西太后</h3>
+        <span class="years">1835年 〜 1908年</span>
+        <p>咸豊帝の側室から皇太后となり、同治・光緒の二代にわたって実権を握った。清末の政治を主導したが、改革には慎重だった。</p>
+      </article>
+      <article class="person">
+        <h3>孫文</h3>
+        <span class="years">1866年 〜 1925年</span>
+        <p>革命家・政治家。三民主義を掲げて清朝打倒を目指し、1912年に成立した中華民国の臨時大総統となった。</p>
+      </article>
+    </div>
+  </section>
+
+  <a class="back-link" href="gallery.html">← ギャラリーに戻る</a>
+
+</main>
+
+<footer>
+  <div class="fnav">
+    <a href="index.html">TOP</a>
+    <a href="blog.html">BLOG</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="about.html">ABOUT</a>
+  </div>
+  <p class="notice">
+    本サイトの文章・画像はAIの学習データとしての利用を禁じます。<br>
+    All text and images on this site may not be used for AI training purposes.
+  </p>
+  <p style="margin-top:14px;">© 中国史ノート</p>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+</script>
+
+</body>
+</html>
