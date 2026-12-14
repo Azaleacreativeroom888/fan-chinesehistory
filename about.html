@@ -1,450 +1,289 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>アバウト・リンク | 紅霊神話</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --red:       #E8363A;
-      --coral:     #FF8C6B;
-      --gold:      #F7C948;
-      --bg:        #FFF5E6;
-      --bg2:       #FDE8D8;
-      --ink:       #2D1B15;
-      --ink-light: #6B3F30;
-      --white:     #FFFFFF;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>このサイトについて | 中国史ノート</title>
+<meta name="description" content="中国史ノートの目的、運営者、リンク集、お問い合わせフォーム。">
+<meta name="robots" content="noai, noimageai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --shu: #B7282E;
+    --shu-deep: #8C1F24;
+    --ink: #211D1A;
+    --paper: #F2E9D8;
+    --paper-deep: #E8DCC4;
+    --sky: #93B8C4;
+    --sky-pale: #E4EEF0;
+    --sky-deep: #5E8896;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 300;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(183,40,46,0.04), transparent 45%),
+      radial-gradient(circle at 85% 30%, rgba(147,184,196,0.10), transparent 40%);
+  }
+  ::selection{ background: var(--sky); color: var(--ink); }
+  a{ color: inherit; }
+  :focus-visible{ outline: 2px solid var(--shu); outline-offset: 3px; }
+  h1, h2, h3, .serif{ font-family: "Noto Serif SC", serif; font-weight: 700; letter-spacing: .04em; }
+
+  /* ---------- header ---------- */
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(242,233,216,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(33,29,26,0.1);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 28px; max-width: 1080px; margin:0 auto;
+  }
+  .brand{ display:flex; align-items:baseline; gap:10px; font-size: 1.15rem; font-weight:700; text-decoration:none; }
+  .brand .kanji{ color: var(--shu); font-size:1.3rem; }
+  nav.links{ display:flex; gap: 28px; list-style:none; margin:0; padding:0; }
+  nav.links a{
+    text-decoration:none; font-size:.92rem; letter-spacing:.06em;
+    padding-bottom:4px; border-bottom: 1px solid transparent;
+    transition: border-color .2s, color .2s;
+  }
+  nav.links a.current{ color: var(--shu-deep); border-color: var(--shu); }
+  nav.links a:hover{ border-color: var(--shu); color: var(--shu-deep); }
+  .nav-toggle{ display:none; }
+
+  @media (max-width: 640px){
+    nav.links{
+      position: fixed; inset: 60px 0 0 0; background: var(--paper);
+      flex-direction: column; align-items:flex-start; gap:0;
+      padding: 20px 28px; transform: translateX(100%);
+      transition: transform .25s ease; height: calc(100vh - 60px); overflow:auto;
     }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Noto Sans JP', sans-serif;
-      background-color: var(--bg);
-      color: var(--ink);
-      overflow-x: hidden;
+    nav.links.open{ transform: translateX(0); }
+    nav.links a{ padding: 14px 0; width:100%; border-bottom: 1px solid rgba(33,29,26,.08); }
+    .nav-toggle{ display:block; background:none; border:none; cursor:pointer; width: 30px; height: 22px; position:relative; }
+    .nav-toggle span, .nav-toggle::before, .nav-toggle::after{
+      content:""; position:absolute; left:0; right:0; height:2px; background: var(--ink);
     }
+    .nav-toggle span{ top:10px; }
+    .nav-toggle::before{ top:2px; }
+    .nav-toggle::after{ bottom:2px; }
+  }
 
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M20 60 Q30 40 40 60 Q50 80 60 60 Q70 40 80 60 Q90 80 100 60' stroke='%23E8363A' stroke-width='1.2' fill='none' opacity='0.08'/%3E%3Cpath d='M10 90 Q20 70 30 90 Q40 110 50 90 Q60 70 70 90 Q80 110 90 90 Q100 70 110 90' stroke='%23F7C948' stroke-width='1' fill='none' opacity='0.07'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
-    }
+  /* ---------- page head ---------- */
+  .page-head{ max-width: 1080px; margin: 0 auto; padding: 64px 28px 40px; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.8rem; letter-spacing:.25em; color: var(--shu-deep); margin-bottom: 18px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background: var(--shu-deep); }
+  .page-head h1{ font-size: clamp(2rem, 4vw, 2.8rem); margin: 0 0 14px; }
+  .page-head p{ color:#5c564d; max-width: 56ch; margin:0; font-size:.98rem; }
 
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--red);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 2rem;
-      height: 56px;
-      box-shadow: 0 2px 12px rgba(232,54,58,0.3);
-    }
+  .brocade-rule{
+    height: 6px; max-width: 1080px; margin: 0 auto 8px;
+    background: repeating-linear-gradient(45deg, var(--shu-deep) 0 5px, #9c3037 5px 10px);
+  }
 
-    .nav-logo {
-      font-family: 'Noto Serif JP', serif;
-      font-weight: 900;
-      font-size: 1.2rem;
-      color: var(--gold);
-      letter-spacing: 0.1em;
-      text-decoration: none;
-    }
+  /* ---------- main ---------- */
+  main{ max-width: 900px; margin: 0 auto; padding: 56px 28px 100px; }
 
-    .nav-links { display: flex; list-style: none; }
+  .block{ margin-bottom: 64px; }
+  .block-label{
+    display:flex; align-items:center; gap:14px;
+    font-family:"Noto Serif SC", serif; font-size:.82rem; letter-spacing:.22em;
+    color: var(--sky-deep); margin-bottom: 22px;
+  }
+  .block-label::after{
+    content:""; flex:1; height:1px;
+    background: linear-gradient(90deg, rgba(94,136,150,.45), transparent);
+  }
 
-    .nav-links a {
-      color: var(--white);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      padding: 0.5rem 1rem;
-      border-radius: 4px;
-      transition: background 0.2s;
-      letter-spacing: 0.05em;
-    }
+  /* about text with seal */
+  .about-grid{
+    display:grid; grid-template-columns: 1fr 150px; gap: 40px; align-items:start;
+  }
+  .about-text p{ margin: 0 0 1.1em; font-size:.98rem; color:#322d28; max-width: 58ch; }
+  .about-text p:last-child{ margin-bottom:0; }
+  .about-seal{
+    width: 120px; height: 120px; margin: 6px 0 0 auto;
+    background: var(--shu); border: 3px solid #fbf3e6;
+    outline: 1px solid var(--shu-deep); outline-offset: -7px;
+    display:flex; align-items:center; justify-content:center;
+    transform: rotate(4deg);
+    box-shadow: 0 12px 24px -10px rgba(140,31,36,.55);
+  }
+  .about-seal span{
+    font-family:"Noto Serif SC", serif; font-weight:900; color:#fbf3e6;
+    font-size: 2.3rem; writing-mode: vertical-rl; letter-spacing:.12em;
+  }
+  @media (max-width: 680px){
+    .about-grid{ grid-template-columns: 1fr; }
+    .about-seal{ margin: 0 auto; order:-1; }
+  }
 
-    .nav-links a:hover,
-    .nav-links a.active { background: rgba(255,255,255,0.18); }
+  .profile-list{ list-style:none; margin: 26px 0 0; padding:0; }
+  .profile-list li{
+    display:flex; gap: 20px; padding: 12px 0;
+    border-bottom: 1px solid rgba(33,29,26,.1); font-size:.92rem;
+  }
+  .profile-list li:first-child{ border-top: 1px solid rgba(33,29,26,.1); }
+  .profile-list .k{
+    flex: 0 0 90px; font-family:"Noto Serif SC", serif; font-weight:600;
+    color: var(--shu-deep); letter-spacing:.08em; font-size:.85rem;
+  }
 
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      padding: 4px;
-    }
-    .hamburger span {
-      display: block;
-      width: 24px;
-      height: 2px;
-      background: var(--white);
-      border-radius: 2px;
-    }
+  /* link cards */
+  .link-grid{
+    display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px;
+  }
+  .link-card{
+    position:relative; display:flex; align-items:center; gap:16px;
+    padding: 16px 18px; text-decoration:none;
+    background: rgba(255,255,255,.35);
+    border: 1px solid rgba(94,136,150,.35);
+    transition: transform .2s, border-color .2s, box-shadow .2s, background .2s;
+  }
+  .link-card::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background: var(--shu);
+  }
+  .link-card:hover{
+    transform: translateY(-3px); border-color: var(--sky-deep);
+    background: var(--sky-pale); box-shadow: 0 10px 20px -12px rgba(33,29,26,.35);
+  }
+  .link-icon{
+    flex: 0 0 44px; height:44px; display:flex; align-items:center; justify-content:center;
+    font-size: 1.4rem; background: var(--sky-pale); border: 1px solid rgba(94,136,150,.35);
+  }
+  .link-text{ flex:1; min-width:0; }
+  .link-name{ display:block; font-family:"Noto Serif SC", serif; font-weight:700; font-size:.95rem; }
+  .link-desc{ display:block; font-size:.78rem; color:#5c564d; line-height:1.5; margin-top:2px; }
+  .link-arrow{ color: var(--shu); font-size:1.3rem; transition: transform .2s; }
+  .link-card:hover .link-arrow{ transform: translateX(3px); }
 
-    .page-header {
-      position: relative;
-      z-index: 1;
-      padding: 4rem 2rem 2.5rem;
-      text-align: center;
-    }
+  /* form */
+  .form-card{
+    background: var(--paper-deep);
+    border: 1px solid rgba(33,29,26,.12);
+    box-shadow: inset 0 0 40px rgba(33,29,26,.05);
+    position: relative; padding: 38px 36px 34px;
+  }
+  .form-card::before{
+    content:""; position:absolute; left:0; right:0; top:0; height:10px;
+    background: repeating-linear-gradient(45deg, var(--shu-deep) 0 5px, #9c3037 5px 10px);
+  }
+  @media (max-width: 560px){ .form-card{ padding: 34px 20px 28px; } }
+  .form-intro{ margin: 0 0 26px; font-size:.92rem; color:#4a453f; }
+  .form-group{ margin-bottom: 20px; }
+  .form-label{
+    display:block; font-family:"Noto Serif SC", serif; font-size:.82rem;
+    letter-spacing:.1em; color:#4a453f; margin-bottom: 7px; font-weight:600;
+  }
+  .required{ color: var(--shu); font-style: normal; }
+  .form-input, .form-textarea{
+    width:100%; font-family:"Noto Sans JP", sans-serif; font-size:.95rem; font-weight:400;
+    color: var(--ink); background: #fbf6ea;
+    border: 1px solid rgba(94,136,150,.5); border-radius: 2px;
+    padding: 11px 14px; outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .form-input::placeholder, .form-textarea::placeholder{ color:#a79f90; }
+  .form-input:focus, .form-textarea:focus{
+    border-color: var(--sky-deep); box-shadow: 0 0 0 3px rgba(147,184,196,.35);
+  }
+  .form-textarea{ resize: vertical; min-height: 150px; line-height:1.8; }
+  .field-error{ display:block; font-size:.78rem; color: var(--shu); margin-top:5px; }
+  .form-submit{
+    display:inline-block; cursor:pointer; border:none;
+    padding: 13px 34px; border-radius: 2px;
+    font-family:"Noto Serif SC", serif; font-size:.95rem; letter-spacing:.1em;
+    background: var(--shu); color:#fbf3e6; box-shadow: 3px 3px 0 var(--shu-deep);
+    transition: transform .18s, box-shadow .18s;
+  }
+  .form-submit:hover{ transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--shu-deep); }
+  .form-submit:disabled{ opacity:.5; cursor:not-allowed; transform:none; box-shadow: 3px 3px 0 var(--shu-deep); }
+  .form-success{
+    background: var(--sky-pale); border: 1px solid var(--sky-deep);
+    padding: 16px 20px; text-align:center; margin-bottom: 22px;
+    font-family:"Noto Serif SC", serif; color: var(--sky-deep); font-size:.95rem;
+  }
+  .form-success-icon{ display:block; color: var(--shu); font-size:1.3rem; margin-bottom:4px; }
+  .form-success p{ margin:0; }
+  .form-error-global{
+    background: rgba(183,40,46,.08); border: 1px solid rgba(183,40,46,.4);
+    color: var(--shu-deep); padding: 12px 16px; margin-bottom: 18px; font-size:.88rem;
+  }
 
-    .page-header .eyebrow {
-      font-size: 0.75rem;
-      letter-spacing: 0.5em;
-      color: var(--coral);
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-    }
+  .back-link{
+    display:inline-block; margin-top: 44px; text-decoration:none;
+    font-family:"Noto Serif SC", serif; font-size:.88rem; letter-spacing:.08em;
+    color: var(--sky-deep); padding: 9px 18px; border: 1px solid rgba(94,136,150,.45);
+    transition: background .2s, color .2s;
+  }
+  .back-link:hover{ background: var(--sky-pale); color: var(--shu-deep); }
 
-    .page-header h1 {
-      font-family: 'Noto Serif JP', serif;
-      font-size: clamp(2rem, 6vw, 3.5rem);
-      font-weight: 900;
-      color: var(--red);
-      letter-spacing: 0.05em;
-      margin-bottom: 0.5rem;
-    }
-
-    .page-header p {
-      font-size: 0.9rem;
-      color: var(--ink-light);
-      line-height: 1.8;
-    }
-
-    .gold-bar {
-      width: 60px;
-      height: 3px;
-      background: linear-gradient(90deg, var(--gold), var(--coral));
-      border-radius: 2px;
-      margin: 1.2rem auto 1.5rem;
-    }
-
-    .about-main {
-      position: relative;
-      z-index: 1;
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 0 1.5rem 6rem;
-    }
-
-    .card {
-      background: rgba(255,255,255,0.9);
-      border-radius: 16px;
-      border: 1px solid rgba(232,54,58,0.15);
-      padding: 1.6rem 1.75rem;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 2px 12px rgba(45,27,21,0.06);
-    }
-
-    .section-head {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--red);
-      letter-spacing: 0.12em;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .section-head::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, rgba(232,54,58,0.3), transparent);
-    }
-
-    .sub-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--coral);
-      letter-spacing: 0.15em;
-      margin: 1.2rem 0 0.7rem;
-    }
-    .sub-label:first-of-type { margin-top: 0; }
-
-    .profile-text {
-      font-size: 0.92rem;
-      line-height: 1.95;
-      color: var(--ink-light);
-    }
-
-    .link-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-    }
-
-    .link-card {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      background: var(--bg);
-      border: 1px solid rgba(232,54,58,0.12);
-      border-radius: 12px;
-      padding: 0.9rem 1rem;
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-
-    .link-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(232,54,58,0.12);
-    }
-
-    .link-icon {
-      font-size: 1.3rem;
-      width: 40px;
-      height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg2);
-      border-radius: 10px;
-      flex-shrink: 0;
-    }
-
-    .link-text { flex: 1; min-width: 0; }
-
-    .link-name {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 2px;
-    }
-
-    .link-desc {
-      display: block;
-      font-size: 0.7rem;
-      color: var(--ink-light);
-      line-height: 1.5;
-    }
-
-    .link-arrow {
-      font-size: 1rem;
-      color: var(--coral);
-      flex-shrink: 0;
-      transition: transform 0.15s;
-    }
-
-    .link-card:hover .link-arrow { transform: translateX(3px); }
-
-    .form-intro {
-      font-size: 0.85rem;
-      color: var(--ink-light);
-      line-height: 1.85;
-      margin-bottom: 1.2rem;
-    }
-
-    .form-group { margin-bottom: 1rem; }
-
-    .form-label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 5px;
-      letter-spacing: 0.05em;
-    }
-
-    .required { color: var(--red); margin-left: 3px; }
-
-    .form-input,
-    .form-textarea {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid rgba(232,54,58,0.25);
-      border-radius: 10px;
-      color: var(--ink);
-      font-family: 'Noto Sans JP', sans-serif;
-      font-size: 0.88rem;
-      padding: 0.6rem 0.9rem;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .form-input::placeholder,
-    .form-textarea::placeholder { color: #bbb; }
-
-    .form-input:focus,
-    .form-textarea:focus {
-      border-color: var(--red);
-      box-shadow: 0 0 0 3px rgba(232,54,58,0.1);
-    }
-
-    .form-textarea { resize: vertical; min-height: 130px; }
-
-    .form-submit {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--red);
-      border: none;
-      border-radius: 40px;
-      color: var(--white);
-      font-family: 'Noto Sans JP', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 700;
-      padding: 0.65rem 1.8rem;
-      cursor: pointer;
-      margin-top: 0.5rem;
-      transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
-      letter-spacing: 0.05em;
-      box-shadow: 0 4px 14px rgba(232,54,58,0.3);
-    }
-
-    .form-submit:hover {
-      background: var(--coral);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(232,54,58,0.35);
-    }
-
-    .form-submit:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    .form-success {
-      background: var(--bg2);
-      border: 1px solid var(--coral);
-      border-radius: 10px;
-      padding: 0.9rem 1.1rem;
-      text-align: center;
-      color: var(--ink);
-      font-size: 0.88rem;
-      margin-bottom: 1rem;
-      display: none;
-    }
-
-    .form-error-global {
-      background: #fff0f0;
-      border: 1px solid rgba(232,54,58,0.3);
-      border-radius: 10px;
-      padding: 0.75rem 1rem;
-      color: var(--red);
-      font-size: 0.82rem;
-      margin-bottom: 1rem;
-      display: none;
-    }
-
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--red);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 700;
-      background: var(--white);
-      border: 1px solid rgba(232,54,58,0.25);
-      padding: 0.5rem 1.2rem;
-      border-radius: 40px;
-      transition: background 0.15s;
-    }
-
-    .back-link:hover { background: var(--bg2); }
-
-    footer {
-      position: relative;
-      z-index: 1;
-      background: var(--ink);
-      color: var(--bg);
-      text-align: center;
-      padding: 2.5rem 2rem;
-    }
-
-    footer .footer-logo {
-      font-family: 'Noto Serif JP', serif;
-      font-size: 1.1rem;
-      color: var(--gold);
-      font-weight: 900;
-      letter-spacing: 0.1em;
-      margin-bottom: 1rem;
-    }
-
-    footer .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-      margin-bottom: 1rem;
-      flex-wrap: wrap;
-    }
-
-    footer .footer-links a {
-      color: var(--bg);
-      text-decoration: none;
-      font-size: 0.85rem;
-      opacity: 0.7;
-      transition: opacity 0.2s;
-    }
-
-    footer .footer-links a:hover { opacity: 1; }
-    footer p { font-size: 0.72rem; opacity: 0.5; line-height: 1.9; max-width: 640px; margin: 0 auto 6px; }
-
-    @media (max-width: 640px) {
-      .hamburger { display: flex; }
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 56px; left: 0; right: 0;
-        background: var(--red);
-        flex-direction: column;
-        padding: 1rem;
-        gap: 0.25rem;
-        box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-      }
-      .nav-links.open { display: flex; }
-      .nav-links a { padding: 0.75rem 1rem; border-radius: 8px; }
-      .link-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  /* ---------- footer ---------- */
+  footer{ padding: 50px 28px 40px; text-align:center; font-size:.78rem; color:#5c564d; }
+  footer .fnav{ display:flex; gap:22px; justify-content:center; margin-bottom: 18px; flex-wrap:wrap; }
+  footer a{ text-decoration:none; }
+  footer a:hover{ color: var(--shu-deep); }
+  footer .notice{ max-width: 640px; margin: 0 auto; line-height:1.7; opacity:.75; }
+</style>
 </head>
 <body>
 
-<nav>
-  <a href="index.html" class="nav-logo">紅霊神話</a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="index.html">ホーム</a></li>
-    <li><a href="blog.html">ブログ</a></li>
-    <li><a href="gallery.html">ギャラリー</a></li>
-    <li><a href="about.html" class="active">アバウト</a></li>
-  </ul>
-  <div class="hamburger" onclick="toggleNav()" aria-label="メニュー">
-    <span></span><span></span><span></span>
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand"><span class="kanji">史</span>中国史ノート</a>
+    <button class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false"><span></span></button>
+    <nav class="links" id="navLinks">
+      <a href="index.html">TOP</a>
+      <a href="blog.html">BLOG</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="about.html" class="current">ABOUT</a>
+    </nav>
   </div>
-</nav>
-
-<header class="page-header">
-  <p class="eyebrow">About &amp; Links</p>
-  <h1>アバウト・リンク</h1>
-  <div class="gold-bar"></div>
-  <p>サイトのこと、作者のこと、ご連絡先です。</p>
 </header>
 
-<main class="about-main">
+<div class="page-head">
+  <span class="eyebrow">ABOUT</span>
+  <h1>このサイトについて</h1>
+  <p>サイトの目的と運営者、関連リンク、お問い合わせはこちらです。</p>
+</div>
+<div class="brocade-rule" aria-hidden="true"></div>
 
-  <!-- このサイトについて -->
-  <div class="card">
-    <div class="section-head">🪷 このサイトについて</div>
-    <p class="profile-text">
-      中国神話が好きすぎて作ったファンサイトです。<br>
-      「山海経」や「封神演義」を読みながら、マンガやイラストを描いて記録しています。<br><br>
-      龍王、鳳凰、嫦娥、盤古……神話の世界は広くて、まだまだ知らないことだらけ。「ここ好き！」という気持ちを大事に更新しています。
-    </p>
-  </div>
+<main>
 
-  <!-- リンク -->
-  <div class="card">
-    <div class="section-head">🔗 リンク</div>
+  <section class="block">
+    <p class="block-label">SITE</p>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>「中国史ノート」は、夏・殷から清までの中国史を、自分のペースで学んでいく個人サイトです。王朝の移り変わりだけでなく、制度や思想、そして青銅器・陶磁器・書画といった文物にも目を向けています。</p>
+        <p>学んだことは日記に書きとめ、集めた資料はギャラリーにまとめています。まだ勉強の途中なので、内容に誤りがあれば、お問い合わせフォームからそっと教えていただけると嬉しいです。</p>
+      </div>
+      <div class="about-seal" aria-hidden="true"><span>史記</span></div>
+    </div>
 
-    <p class="sub-label">漫画・イラスト掲載サイト</p>
+    <ul class="profile-list">
+      <li><span class="k">運営</span><span>Azalea72（Azalea Creative Room）</span></li>
+      <li><span class="k">内容</span><span>中国史の学習記録・資料まとめ</span></li>
+      <li><span class="k">更新</span><span>不定期</span></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <p class="block-label">漫画・イラスト掲載サイト</p>
     <div class="link-grid">
       <a class="link-card" href="https://rookie.shonenjump.com/users/14728546961183734555" target="_blank" rel="noopener">
         <div class="link-icon">📚</div>
@@ -463,8 +302,10 @@
         <span class="link-arrow">›</span>
       </a>
     </div>
+  </section>
 
-    <p class="sub-label">SNS・その他</p>
+  <section class="block">
+    <p class="block-label">SNS・その他</p>
     <div class="link-grid">
       <a class="link-card" href="https://bsky.app/profile/azaleaazalea88.bsky.social" target="_blank" rel="noopener">
         <div class="link-icon">🦋</div>
@@ -491,8 +332,10 @@
         <span class="link-arrow">›</span>
       </a>
     </div>
+  </section>
 
-    <p class="sub-label">Azalea72のホームページ</p>
+  <section class="block">
+    <p class="block-label">Azalea72のホームページ</p>
     <div class="link-grid">
       <a class="link-card" href="https://azaleacreativeroom888.github.io/storyreviewazalea/" target="_blank" rel="noopener">
         <div class="link-icon">📖</div>
@@ -519,86 +362,76 @@
         <span class="link-arrow">›</span>
       </a>
     </div>
-  </div>
+  </section>
 
-  <!-- お問い合わせフォーム -->
-  <div class="card">
-    <div class="section-head">📮 お問い合わせフォーム</div>
-    <p class="form-intro">ご質問・ご感想などはこちらからどうぞ。<br>Gmailで受け取り、返信いたします。</p>
+  <section class="block" style="margin-bottom:0;">
+    <p class="block-label">お問い合わせフォーム</p>
 
-    <div class="form-success" id="formSuccess">🐉 メッセージを送信しました。ありがとうございます！</div>
-    <div class="form-error-global" id="formError"></div>
+    <div class="form-card">
+      <p class="form-intro">ご質問・ご感想・内容の誤りのご指摘などはこちらからどうぞ。<br>Gmailで受け取り、返信いたします。</p>
 
-    <form id="contactForm" action="https://formspree.io/f/maqvpvoz" method="POST">
-      <div class="form-group">
-        <label class="form-label" for="name">お名前</label>
-        <input class="form-input" type="text" id="name" name="name" placeholder="お名前">
+      <div data-fs-success class="form-success" style="display:none;">
+        <span class="form-success-icon">✦</span>
+        <p>メッセージを送信しました。ありがとうございます！</p>
       </div>
-      <div class="form-group">
-        <label class="form-label" for="email">メールアドレス<span class="required">*</span></label>
-        <input class="form-input" type="email" id="email" name="email" placeholder="example@email.com" required>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="message">メッセージ<span class="required">*</span></label>
-        <textarea class="form-textarea" id="message" name="message" placeholder="メッセージを入力してください…" rows="6" required></textarea>
-      </div>
-      <button class="form-submit" type="submit" id="submitBtn">📮 送信する</button>
-    </form>
-  </div>
 
-  <a class="back-link" href="index.html">← トップページに戻る</a>
+      <div data-fs-error class="form-error-global" style="display:none;"></div>
+
+      <form id="contact-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+
+        <div class="form-group">
+          <label class="form-label" for="name">お名前</label>
+          <input class="form-input" type="text" id="name" name="name" placeholder="お名前（任意）">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">メールアドレス <span class="required">*</span></label>
+          <input class="form-input" type="email" id="email" name="email" data-fs-field placeholder="example@email.com" required>
+          <span data-fs-error="email" class="field-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="message">メッセージ <span class="required">*</span></label>
+          <textarea class="form-textarea" id="message" name="message" data-fs-field placeholder="メッセージを入力してください…" rows="6" required></textarea>
+          <span data-fs-error="message" class="field-error"></span>
+        </div>
+
+        <button class="form-submit" type="submit" data-fs-submit-btn>送信する</button>
+
+      </form>
+    </div>
+
+    <a class="back-link" href="index.html">← トップページに戻る</a>
+  </section>
 
 </main>
 
 <footer>
-  <div class="footer-logo">紅霊神話</div>
-  <div class="footer-links">
-    <a href="index.html">ホーム</a>
-    <a href="blog.html">ブログ</a>
-    <a href="gallery.html">ギャラリー</a>
-    <a href="about.html">アバウト</a>
+  <div class="fnav">
+    <a href="index.html">TOP</a>
+    <a href="blog.html">BLOG</a>
+    <a href="gallery.html">GALLERY</a>
+    <a href="about.html">ABOUT</a>
   </div>
-  <p>当サイトに掲載されている画像・文章・作品について、AI学習への利用、トレース（トレパク）、無断転載・転載、二次利用を禁止します。</p>
-  <p>Please refrain from using any images, text, or works on this website for AI training, tracing, unauthorized reproduction, redistribution, or secondary use.</p>
-  <p>&copy; 2026 紅霊神話 / Azalea72</p>
+  <p class="notice">
+    本サイトの文章・画像はAIの学習データとしての利用を禁じます。<br>
+    All text and images on this site may not be used for AI training purposes.
+  </p>
+  <p style="margin-top:14px;">© 中国史ノート</p>
 </footer>
 
 <script>
-  function toggleNav() {
-    document.getElementById('navLinks').classList.toggle('open');
-  }
-
-  const form = document.getElementById('contactForm');
-  const successMsg = document.getElementById('formSuccess');
-  const errorMsg = document.getElementById('formError');
-  const submitBtn = document.getElementById('submitBtn');
-
-  form.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    submitBtn.disabled = true;
-    submitBtn.textContent = '送信中…';
-    errorMsg.style.display = 'none';
-    successMsg.style.display = 'none';
-
-    try {
-      const res = await fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
-      });
-      if (!res.ok) throw new Error();
-      successMsg.style.display = 'block';
-      form.reset();
-      successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    } catch {
-      errorMsg.textContent = '送信に失敗しました。時間をおいて再度お試しください。';
-      errorMsg.style.display = 'block';
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = '📮 送信する';
-    }
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
   });
+
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#contact-form', formId: 'maqvpvoz' });
 </script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 
 </body>
 </html>
